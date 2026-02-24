@@ -2,27 +2,18 @@ import { ApiResponse } from "../types/blog";
 
 export async function getBlogs(): Promise<ApiResponse> {
   try {
-    const r = await fetch(
+    const res = await fetch(
       "https://api.slingacademy.com/v1/sample-data/blog-posts?offset=0&limit=10",
       {
-        next: { revalidate: 60 },
+        cache: "no-store",
       }
     );
 
-    if (!r.ok) {
-      return {
-        success: false,
-        total_blogs: 0,
-        message: "failed",
-        offset: 0,
-        limit: 10,
-        blogs: [],
-      };
-    }
+    const data = await res.json();
 
-    return r.json();
+    return data;
   } catch (error) {
-    console.error(error);
+    console.error("Fetch failed:", error);
 
     return {
       success: false,

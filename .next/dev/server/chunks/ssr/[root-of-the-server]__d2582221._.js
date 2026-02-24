@@ -87,11 +87,23 @@ __turbopack_context__.s([
     ()=>getBlogs
 ]);
 async function getBlogs() {
-    const r = await fetch("https://api.slingacademy.com/v1/sample-data/blog-posts?offset=0&limit=10", {
-        cache: "no-store"
-    });
-    if (!r.ok) throw new Error("api error");
-    return r.json();
+    try {
+        const res = await fetch("https://api.slingacademy.com/v1/sample-data/blog-posts?offset=0&limit=10", {
+            cache: "no-store"
+        });
+        const data = await res.json();
+        return data;
+    } catch (error) {
+        console.error("Fetch failed:", error);
+        return {
+            success: false,
+            total_blogs: 0,
+            message: "error",
+            offset: 0,
+            limit: 10,
+            blogs: []
+        };
+    }
 }
 }),
 "[project]/src/components/Hero.tsx [app-rsc] (ecmascript)", ((__turbopack_context__) => {
