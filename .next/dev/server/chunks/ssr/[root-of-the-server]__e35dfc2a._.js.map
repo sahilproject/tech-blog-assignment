@@ -1,6 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 14, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/sahil/Downloads/tech-blog-assignment-complete/src/app/page.tsx"],"sourcesContent":["import Header from '@/components/Header'\nimport Grid from '@/components/Grid'\nimport {getBlogs} from '@/lib/api'\n\nexport default async function Page(){\nconst data=await getBlogs()\nreturn(<>\n<Header/>\n<main className=\"max-w-6xl mx-auto p-6\">\n<h1 className=\"text-3xl font-bold mb-6\">Latest Tech Articles</h1>\n<Grid posts={data.blogs}/>\n</main>\n<footer className=\"text-center p-6 border-t\">© 2026 Tech Blog</footer>\n</>)}\n"],"names":[],"mappings":";;;;;;;;;;;;;;;;;;;;;;;;AAIe,eAAe;IAC9B,MAAM,OAAK,MAAM;IACjB,qBAAO;;0BACP,8OAAC;;;;;0BACD,8OAAC;gBAAK,WAAU;;kCAChB,8OAAC;wBAAG,WAAU;kCAA0B;;;;;;kCACxC,8OAAC;wBAAK,OAAO,KAAK,KAAK;;;;;;;;;;;;0BAEvB,8OAAC;gBAAO,WAAU;0BAA2B;;;;;;;;AACzC"}}]
-}

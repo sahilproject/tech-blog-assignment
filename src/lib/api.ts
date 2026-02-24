@@ -1,19 +1,20 @@
+export const dynamic = "force-dynamic";
+
 import { ApiResponse } from "../types/blog";
 
 export async function getBlogs(): Promise<ApiResponse> {
   try {
-    const res = await fetch(
+    const r = await fetch(
       "https://api.slingacademy.com/v1/sample-data/blog-posts?offset=0&limit=10",
       {
-        cache: "no-store",
+        next: { revalidate: 60 },
       }
     );
 
-    const data = await res.json();
-
+    const data = await r.json();
     return data;
   } catch (error) {
-    console.error("Fetch failed:", error);
+    console.error(error);
 
     return {
       success: false,

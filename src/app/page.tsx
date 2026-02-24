@@ -14,8 +14,8 @@ export default async function Page() {
         <Hero />
 
         <section className="max-w-6xl mx-auto p-6">
-          <Grid posts={data.blogs} />
-        </section>
+       <Grid posts={data?.blogs ?? []} />    
+    </section>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
